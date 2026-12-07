@@ -546,26 +546,69 @@
     .legal-list {
       list-style: none;
       display: grid;
-      gap: 8px;
+      gap: 10px;
       margin: 12px 0 14px;
     }
 
     .legal-list li {
+      position: relative;
+      padding-left: 18px;
+      display: block;
       font-size: 0.91rem;
       color: var(--text-secondary);
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      line-height: 1.65;
     }
 
     .legal-list li::before {
       content: "";
-      width: 5px;
-      height: 5px;
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent-primary);
-      margin-top: 9px;
-      flex-shrink: 0;
+    }
+
+    .subprocessor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 14px 0 12px;
+    }
+
+    .subprocessor-card {
+      background: var(--glass-card-inner);
+      border: 1px solid var(--chip-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .subprocessor-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .subprocessor-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 0 !important;
+    }
+
+    .rgpd-note {
+      font-size: 0.85rem !important;
+      color: var(--text-muted) !important;
+      background: var(--glass-card-inner);
+      border: 1px solid var(--chip-border);
+      border-left: 3px solid var(--accent-primary);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-top: 8px;
+      margin-bottom: 14px !important;
     }
 
     .info-grid {
@@ -580,6 +623,10 @@
       border: 1px solid var(--chip-border);
       border-radius: 14px;
       padding: 13px 16px;
+    }
+
+    .info-box-full {
+      grid-column: 1 / -1;
     }
 
     .info-box-label {
@@ -707,7 +754,8 @@
         padding: 22px 18px;
       }
 
-      .info-grid {
+      .info-grid,
+      .subprocessor-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -803,7 +851,7 @@
               <span class="info-box-label">Téléphone</span>
               <span class="info-box-value"><a href="tel:+33630861961">06 30 86 19 61</a></span>
             </div>
-            <div class="info-box">
+            <div class="info-box info-box-full">
               <span class="info-box-label">URL officielle du portfolio</span>
               <span class="info-box-value"><a href="https://baptiste-mrlr.github.io/CV/CV%20-%20Baptiste%20Marli%C3%A8re.html">https://baptiste-mrlr.github.io/CV/CV%20-%20Baptiste%20Marli%C3%A8re.html</a></span>
             </div>
@@ -890,9 +938,44 @@
             <li><strong>Données collectées :</strong> Uniquement les informations que vous saisissez volontairement dans le formulaire de contact : votre nom, votre adresse email, le sujet et le contenu de votre message. Aucune donnée sensible (au sens de l'article 9 du RGPD) n'est demandée.</li>
             <li><strong>Finalités du traitement :</strong> Répondre à vos demandes d'information, propositions d'alternance, d'emploi ou de collaboration professionnelle, et vous adresser un accusé de réception automatique par courrier électronique.</li>
             <li><strong>Base légale (Article 6 du RGPD) :</strong> Votre consentement explicite recueilli via la case à cocher obligatoire avant l'envoi du formulaire (Article 6.1.a), ainsi que l'intérêt légitime lié aux échanges précontractuels et de recrutement (Article 6.1.f).</li>
-            <li><strong>Destinataires &amp; Sous-traitants techniques :</strong> Vos messages sont transmis directement à Baptiste Marlière (boîte de réception Microsoft Outlook). L'acheminement technique du formulaire repose sur le service <strong>EmailJS</strong> (<a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">politique de confidentialité EmailJS</a>) sans base de données commerciale sur le portfolio. Par ailleurs, <strong>GitHub Pages</strong> traite des journaux techniques de connexion (adresse IP) à des fins de sécurité et de disponibilité réseau, et <strong>Google Fonts</strong> sert les polices typographiques du site. Les éventuels transferts de données hors Union européenne (États-Unis) sont encadrés par les Clauses Contractuelles Types (CCT) de la Commission européenne et/ou le cadre EU-U.S. Data Privacy Framework.</li>
             <li><strong>Durée de conservation :</strong> Les messages et coordonnées échangés sont conservés le temps du suivi de votre demande et, au maximum, pendant <strong>24 mois (2 ans)</strong> à compter du dernier contact émanant de votre part, puis supprimés.</li>
           </ul>
+
+          <h3 style="font-size: 1rem; font-weight: 700; margin: 18px 0 6px;">Destinataires &amp; sous-traitants techniques</h3>
+          <p style="margin-bottom: 0;">
+            Vos données ne sont ni vendues, ni cédées à des tiers commerciaux. Les acteurs intervenant dans le cadre strict de la réception de vos messages et du fonctionnement technique du site sont les suivants :
+          </p>
+
+          <div class="subprocessor-grid">
+            <div class="subprocessor-card">
+              <div class="subprocessor-title">1. Destinataire principal</div>
+              <p class="subprocessor-desc">
+                <strong>Baptiste Marlière</strong> — destinataire unique des messages reçus sur sa messagerie personnelle Microsoft Outlook.
+              </p>
+            </div>
+            <div class="subprocessor-card">
+              <div class="subprocessor-title">2. EmailJS (Acheminement formulaire)</div>
+              <p class="subprocessor-desc">
+                Service d'envoi sécurisé du formulaire sans base de données commerciale sur le portfolio (<a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">politique de confidentialité EmailJS</a>).
+              </p>
+            </div>
+            <div class="subprocessor-card">
+              <div class="subprocessor-title">3. GitHub Pages (Hébergement statique)</div>
+              <p class="subprocessor-desc">
+                Diffusion du site et traitement des journaux techniques de connexion (adresse IP) à des fins de sécurité et de disponibilité réseau.
+              </p>
+            </div>
+            <div class="subprocessor-card">
+              <div class="subprocessor-title">4. Google Fonts (Typographie)</div>
+              <p class="subprocessor-desc">
+                Chargement des polices d'affichage <em>Inter</em> et <em>Plus Jakarta Sans</em> depuis les serveurs Google lors de l'ouverture des pages.
+              </p>
+            </div>
+          </div>
+
+          <p class="rgpd-note">
+            <strong>Encadrement des transferts hors Union européenne :</strong> Les éventuels transferts techniques vers les États-Unis liés à ces prestataires sont encadrés par les Clauses Contractuelles Types (CCT) de la Commission européenne et/ou le cadre EU-U.S. Data Privacy Framework.
+          </p>
         </article>
 
         <!-- 5. Vos droits -->
