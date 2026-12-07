@@ -728,14 +728,14 @@
   <!-- Navbar flottante -->
   <div class="navbar-wrapper">
     <nav class="navbar" aria-label="Navigation légale">
-      <a href="index.html" class="nav-brand js-home-link">
+      <a href="CV%20-%20Baptiste%20Marli%C3%A8re.html" class="nav-brand js-home-link">
         <span class="nav-logo-badge">BM</span>
         <span>Baptiste Marlière</span>
       </a>
 
       <div class="nav-actions">
         <button class="theme-toggle" id="theme-toggle" title="Basculer le thème (Clair / Sombre)" aria-label="Basculer le thème"></button>
-        <a href="index.html" class="nav-back-btn js-home-link">
+        <a href="CV%20-%20Baptiste%20Marli%C3%A8re.html" class="nav-back-btn js-home-link">
           <svg class="icon-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
           <span>Retour au portfolio</span>
         </a>
@@ -802,6 +802,10 @@
             <div class="info-box">
               <span class="info-box-label">Téléphone</span>
               <span class="info-box-value"><a href="tel:+33630861961">06 30 86 19 61</a></span>
+            </div>
+            <div class="info-box">
+              <span class="info-box-label">URL officielle du portfolio</span>
+              <span class="info-box-value"><a href="https://baptiste-mrlr.github.io/CV/CV%20-%20Baptiste%20Marli%C3%A8re.html">https://baptiste-mrlr.github.io/CV/CV%20-%20Baptiste%20Marli%C3%A8re.html</a></span>
             </div>
           </div>
         </article>
@@ -988,7 +992,7 @@
     <div class="container">
       <p>© <span id="year"></span> <strong>Baptiste Marlière</strong> — Portfolio &amp; CV Web · Licence 3 Management des Organisations (IAE Valenciennes)</p>
       <div class="footer-links">
-        <a href="index.html" class="js-home-link">Retour au portfolio</a>
+        <a href="CV%20-%20Baptiste%20Marli%C3%A8re.html" class="js-home-link">Retour au portfolio</a>
         <span>·</span>
         <a href="#editeur">Mentions légales</a>
         <span>·</span>
@@ -1002,17 +1006,6 @@
   <script>
     // Année automatique
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Adaptation intelligente du lien de retour (fichier local vs GitHub Pages)
-    (function() {
-      const homeLinks = document.querySelectorAll('.js-home-link');
-      const targetHref = window.location.protocol === 'file:'
-        ? 'CV%20-%20Baptiste%20Marli%C3%A8re.html'
-        : 'index.html';
-      homeLinks.forEach(function(link) {
-        link.setAttribute('href', targetHref);
-      });
-    })();
 
     // Thème Clair (défaut IAE) / Sombre partagé avec le portfolio
     const themeToggle = document.getElementById('theme-toggle');
