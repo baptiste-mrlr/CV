@@ -1620,6 +1620,193 @@
       resize: vertical;
     }
 
+    /* Consentement RGPD Formulaire */
+    .rgpd-consent-group {
+      margin-bottom: 18px;
+    }
+
+    .rgpd-checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+
+    .rgpd-checkbox-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      padding: 0;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+      border-radius: 4px;
+    }
+
+    .rgpd-checkbox-label a {
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Bandeau d'information cookies Liquid Glass */
+    .cookie-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(140%);
+      width: calc(100% - 32px);
+      max-width: 780px;
+      z-index: 9998;
+      background: var(--glass-bg-strong);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-border-subtle);
+      border-radius: 20px;
+      box-shadow: var(--glass-shadow-hover);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+
+    .cookie-banner.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cookie-banner-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cookie-banner-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--gradient-subtle);
+      border: 1px solid var(--badge-border);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cookie-banner-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .cookie-banner-text {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .cookie-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .cookie-link-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--chip-border);
+      background: var(--glass-card-inner);
+      color: var(--text-secondary) !important;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .cookie-link-btn:hover {
+      border-color: var(--glass-border-highlight);
+      color: var(--accent-primary) !important;
+    }
+
+    .cookie-accept-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gradient-primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(200, 16, 46, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .cookie-accept-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(200, 16, 46, 0.32);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding: 30px 20px 40px;
+      border-top: 1px solid var(--chip-border);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .footer-legal-nav {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.81rem;
+    }
+
+    .footer-legal-nav a,
+    .footer-cookie-trigger {
+      color: var(--text-secondary);
+      font-weight: 500;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.2s ease;
+    }
+
+    .footer-legal-nav a:hover,
+    .footer-cookie-trigger:hover {
+      color: var(--accent-primary);
+      text-decoration: underline;
+    }
     /* Toast Notification */
     .toast-notification {
       position: fixed;
@@ -1648,19 +1835,6 @@
     .toast-notification.show {
       transform: translateY(0);
       opacity: 1;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 40px;
-      padding: 30px 20px 40px;
-      border-top: 1px solid var(--chip-border);
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      text-align: center;
-      font-size: 0.83rem;
-      color: var(--text-muted);
     }
 
     /* ==========================================================================
@@ -1733,6 +1907,36 @@
 
       .contact-method-item:hover {
         transform: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cookie-banner {
+        flex-direction: column;
+        align-items: stretch;
+        bottom: 14px;
+        width: calc(100% - 24px);
+        padding: 16px;
+        gap: 14px;
+      }
+
+      .cookie-banner-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .cookie-link-btn,
+      .cookie-accept-btn {
+        flex: 1;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .toast-notification {
+        bottom: 18px;
+        right: 14px;
+        left: 14px;
+        justify-content: center;
       }
     }
 
@@ -2722,6 +2926,15 @@
                 <textarea id="message" name="message" placeholder="Bonjour Baptiste, je souhaiterais échanger avec vous concernant..." required></textarea>
               </div>
 
+              <div class="rgpd-consent-group">
+                <label class="rgpd-checkbox-label" for="rgpd-consent">
+                  <input type="checkbox" id="rgpd-consent" name="rgpd_consent" required>
+                  <span>
+                    J'accepte que les informations saisies soient utilisées uniquement pour me recontacter dans le cadre de ma demande, conformément à la <a href="mentions-legales.html#rgpd">Politique de confidentialité (RGPD)</a>.
+                  </span>
+                </label>
+              </div>
+
               <button type="submit" id="submit-btn" class="btn btn-gradient" style="width:100%; justify-content:center;">
                 <svg class="icon-svg" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 <span>Envoyer le message</span>
@@ -2738,10 +2951,34 @@
   <!-- Notification Toast -->
   <div id="toast" class="toast-notification" role="status" aria-live="polite"></div>
 
+  <!-- Bandeau discret d'information sur les traceurs techniques (Liquid Glass) -->
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-desc" aria-hidden="true">
+    <div class="cookie-banner-content">
+      <div class="cookie-banner-icon" aria-hidden="true">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <div>
+        <div id="cookie-banner-title" class="cookie-banner-title">Respect de votre vie privée</div>
+        <p id="cookie-banner-desc" class="cookie-banner-text">
+          Ce portfolio n'utilise aucun cookie publicitaire ni outil de traçage. Seul un stockage local strictement technique est utilisé pour mémoriser votre thème d'affichage (clair/sombre).
+        </p>
+      </div>
+    </div>
+    <div class="cookie-banner-actions">
+      <a href="mentions-legales.html#cookies" class="cookie-link-btn">En savoir plus</a>
+      <button type="button" id="cookie-accept-btn" class="cookie-accept-btn">J'ai compris</button>
+    </div>
+  </aside>
+
   <!-- FOOTER -->
   <footer>
     <div class="container">
       <p>© <span id="year"></span> <strong>Baptiste Marlière</strong> — Portfolio &amp; CV Web · Licence 3 Management des Organisations (IAE Valenciennes)</p>
+      <div class="footer-legal-nav">
+        <a href="mentions-legales.html">Mentions légales &amp; Politique de confidentialité (RGPD)</a>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="open-cookie-banner" class="footer-cookie-trigger">Informations cookies</button>
+      </div>
     </div>
   </footer>
 
@@ -2905,6 +3142,54 @@
           console.error("EmailJS error:", error);
         });
     });
+
+    // 10. Bandeau d'information cookies / stockage local (durée 6 mois / 180 jours selon CNIL)
+    (function() {
+      const cookieBanner = document.getElementById('cookie-banner');
+      const acceptBtn = document.getElementById('cookie-accept-btn');
+      const reopenBtn = document.getElementById('open-cookie-banner');
+      const STORAGE_KEY = 'bm-cookie-notice-iae';
+      const SIX_MONTHS_MS = 180 * 24 * 60 * 60 * 1000;
+
+      function showCookieBanner() {
+        cookieBanner.classList.add('visible');
+        cookieBanner.setAttribute('aria-hidden', 'false');
+      }
+
+      function hideCookieBanner() {
+        cookieBanner.classList.remove('visible');
+        cookieBanner.setAttribute('aria-hidden', 'true');
+      }
+
+      function hasValidNoticeAck() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const timestamp = parseInt(raw, 10);
+          if (isNaN(timestamp)) return false;
+          return (Date.now() - timestamp) < SIX_MONTHS_MS;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      if (!hasValidNoticeAck()) {
+        setTimeout(showCookieBanner, 700);
+      }
+
+      acceptBtn.addEventListener('click', function() {
+        try {
+          localStorage.setItem(STORAGE_KEY, String(Date.now()));
+        } catch (err) {
+          // Ignore storage errors in private browsing modes
+        }
+        hideCookieBanner();
+      });
+
+      reopenBtn.addEventListener('click', function() {
+        showCookieBanner();
+      });
+    })();
   </script>
 </body>
 </html>
